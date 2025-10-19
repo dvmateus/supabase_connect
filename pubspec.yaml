@@ -1,0 +1,20 @@
+name: supabase_connect
+description: "supabase_connect é um pacote Flutter para conectar seu projeto a plataforma Supabase."
+version: 0.0.1
+repository: https://github.com/dvmateus/
+
+environment:
+  sdk: ">=2.17.0 <4.0.0"
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.1.0
+  dio: ^5.0.0
+  supabase_flutter: ^1.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0

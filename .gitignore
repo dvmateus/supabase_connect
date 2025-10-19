@@ -1,0 +1,76 @@
+# Arquivos de configuração com credenciais
+test/config.dart
+!test/config_example.dart
+config/
+.env
+.env.*
+*.env
+
+# Builds
+build/
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+.pkg/
+
+# Flutter/Dart
+/doc/api/
+/doc/blocks/
+/.flutter-plugins
+/.flutter-plugins-dependencies
+/.metadata
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+.pkg/
+/project.lockfile
+
+# Android
+/android/app/debug/
+/android/app/profile/
+/android/app/release/
+
+# iOS
+/ios/.generated/
+/ios/Flutter/App.framework/
+/ios/Flutter/Flutter.framework/
+/ios/Flutter/Flutter.podspec/
+/ios/ServiceDefinitions.json/
+/ios/Runner/GeneratedPluginRegistrant.*
+
+# Web
+/web/lib/
+
+# Test coverage
+/coverage/
+*.lcov
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Arquivos temporários
+*.tmp
+*.temp
