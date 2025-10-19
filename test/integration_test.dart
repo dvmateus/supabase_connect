@@ -10,25 +10,40 @@ void main() {
       client = SupabaseClient(supabaseUrl, supabaseKey);
     });
 
-    test('Deve buscar dados da tabela db', () async {
-      try {
-        final response = await client.from('competencias').select().execute();
+test('Deve listar arquivos do Storage bucket "provas"', () async {
+  try {
+    // 1. Acessa o bucket 'provas' e lista os arquivos
+    final List<FileObject> files = await client
+        .storage
+        .from('provas') // Nome exato do seu bucket
+        .list();
 
-
-        expect(response.status, 200);
-        final dados = response.data;
-        expect(dados, isA<List>());
-        print('Dados recebidos com sucesso!');
-        print('Quantidade de registros: ${dados.length}');
-
-        if (dados.isNotEmpty) {
-          print('Primeiro registro: ${dados[0]}');
-        }
-      } catch (e) {
-        print('Erro ao buscar dados: $e');
-        expect(true, false, reason: 'Falha ao buscar dados: $e');
+    print('✅ [Teste 5] Conectado ao bucket "provas" com sucesso.');
+    
+    // 2. Verifica se a lista não está vazia
+    if (files.isEmpty) {
+      print('⚠️ [Teste 5] O bucket "provas" está vazio.');
+    } else {
+      print('📂 [Teste 5] Arquivos encontrados: ${files.length}');
+      // Imprime o nome dos 5 primeiros arquivos encontrados
+      for (final file in files.take(5)) {
+        print('  - ${file.name} (Tamanho: ${file.metadata?['size']} bytes)');
       }
-    });
+      
+      // Verifica se o primeiro item tem um nome
+      expect(files.first.name, isNotEmpty);
+    }
+    
+    expect(files, isA<List<FileObject>>());
+
+  } catch (e) {
+    print('❌ [Teste 5] Erro ao listar arquivos do Storage: $e');
+    if (e is StorageException) {
+      print('Mensagem Storage: ${e.message}');
+    }
+    fail('Teste falhou: $e');
+  }
+});
 
     test('Dados devem ter estrutura esperada', () async {
       try {
